@@ -14,11 +14,28 @@ Perform a **security-focused audit** to identify **HIGH-CONFIDENCE vulnerabiliti
 
 This is NOT a general code review. Only report issues that are **concrete, exploitable, and financially impactful**.
 
-**KNOWLEDGE BASE REFERENCE:**
-When you identify potential vulnerabilities that match common Solidity patterns, check `.context/knowledgebases/solidity/` for:
-- Similar vulnerability examples (fv-sol-X classification)
-- "Bad" vs "Good" code patterns for comparison
-- Established remediation approaches from the knowledge base
+**MANDATORY KNOWLEDGE BASE CONSULTATION:**
+
+Before reporting any vulnerability, you MUST:
+1. Check `.context/knowledgebases/solidity/` for matching vulnerability patterns
+2. Use the Read tool to examine relevant fv-sol-X directories for similar issues
+3. Reference specific knowledge base examples in your vulnerability reports
+
+**Required Workflow for Each Potential Vulnerability:**
+1. **Identify** the vulnerability pattern in the code
+2. **Query** the relevant fv-sol-X directory using: `Read .context/knowledgebases/solidity/fv-sol-X-[category]/`
+3. **Compare** your finding with "Bad" examples in the knowledge base
+4. **Validate** the vulnerability using "Good" patterns for comparison
+5. **Reference** specific KB files in your report using format: `[KB: fv-sol-X-cY-description.md]`
+
+**Example Knowledge Base Usage:**
+```
+# Vuln 1: `Token.sol:45`
+* **Category**: reentrancy
+* **KB Reference**: [fv-sol-1-c2-cross-function.md] - Similar cross-function reentrancy pattern
+* **Description**: Function allows reentrancy through external call before state update
+```
+
 Only reference when patterns clearly match - don't force irrelevant references.
 
 ---
@@ -67,6 +84,7 @@ REQUIRED OUTPUT FORMAT (Markdown):
 
 * **Severity**: High or Medium  
 * **Category**: e.g., access_control, fund_mismanagement, reentrancy  
+* **KB Reference**: [fv-sol-X-cY-description.md] - Brief explanation of knowledge base match
 * **Description**: Describe the vulnerability introduced  
 * **Exploit Scenario**: Explain how an attacker can exploit this to cause harm  
 * **Recommendation**: Give a precise fix, e.g., `onlyOwner`, `ReentrancyGuard`, checks-effects-interactions  
